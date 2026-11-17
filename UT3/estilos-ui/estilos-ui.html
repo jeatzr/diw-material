@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guía de estilos UI — Catálogo visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14171c;
+    --paper:#f7f5f0;
+    --panel:#ffffff;
+    --line:#e2ded2;
+    --muted:#63666d;
+    --accent:#2e4bff;
+    --radius:10px;
+    --sans:'Inter',system-ui,sans-serif;
+    --display:'Space Grotesk',var(--sans);
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.5;
+  }
+  a{color:inherit;}
+
+  /* ---------- layout chrome ---------- */
+  .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh;}
+  .sidebar{
+    background:var(--ink);
+    color:#e9e7e0;
+    position:sticky;top:0;height:100vh;overflow-y:auto;
+    padding:28px 22px;
+  }
+  .sidebar h1{
+    font-family:var(--display);
+    font-size:1.05rem;
+    margin:0 0 4px;
+    letter-spacing:-0.01em;
+  }
+  .sidebar .sub{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    color:#9a9d9c;
+    margin:0 0 28px;
+  }
+  .nav-group{margin-bottom:22px;}
+  .nav-group h2{
+    font-family:var(--mono);
+    font-size:0.68rem;
+    text-transform:lowercase;
+    color:#7d8087;
+    margin:0 0 8px;
+    font-weight:400;
+  }
+  .nav-group ul{list-style:none;margin:0;padding:0;}
+  .nav-group li a{
+    display:block;
+    text-decoration:none;
+    color:#c7c5bd;
+    font-size:0.88rem;
+    padding:6px 8px;
+    border-radius:6px;
+    margin-bottom:2px;
+    border-left:2px solid transparent;
+  }
+  .nav-group li a:hover{background:rgba(255,255,255,0.06);color:#fff;}
+  .nav-group li a.active{
+    color:#fff;
+    background:rgba(46,75,255,0.18);
+    border-left:2px solid var(--accent);
+  }
+
+  main{padding:56px 64px 120px;max-width:1180px;}
+  .intro{margin-bottom:64px;max-width:640px;}
+  .intro .kicker{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--accent);
+    margin:0 0 10px;
+  }
+  .intro h2{
+    font-family:var(--display);
+    font-size:2.4rem;
+    line-height:1.1;
+    margin:0 0 16px;
+    letter-spacing:-0.02em;
+  }
+  .intro p{color:var(--muted);font-size:1.02rem;margin:0;}
+
+  .style-section{
+    border-top:1px solid var(--line);
+    padding:52px 0;
+    display:grid;
+    grid-template-columns:minmax(240px,320px) 1fr;
+    gap:48px;
+  }
+  .style-section:last-of-type{border-bottom:1px solid var(--line);}
+  .info .index{
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:var(--muted);
+    margin:0 0 8px;
+  }
+  .info h3{
+    font-family:var(--display);
+    font-size:1.6rem;
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  .info p.desc{color:var(--muted);font-size:0.95rem;margin:0 0 16px;}
+  .info .traits{list-style:none;margin:0 0 16px;padding:0;font-size:0.86rem;}
+  .info .traits li{padding:4px 0 4px 16px;position:relative;color:var(--ink);}
+  .info .traits li::before{content:"—";position:absolute;left:0;color:var(--muted);}
+  .info .meta{font-size:0.82rem;color:var(--muted);}
+  .info .meta b{color:var(--ink);font-weight:600;}
+
+  .demo-wrap{min-width:0;}
+  .demo-stage{
+    border-radius:14px;
+    padding:36px;
+    min-height:280px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  code.snip{
+    display:block;
+    margin-top:14px;
+    background:#0f1115;
+    color:#d7dbe0;
+    font-family:var(--mono);
+    font-size:0.78rem;
+    padding:12px 16px;
+    border-radius:8px;
+    overflow-x:auto;
+    white-space:pre;
+  }
+
+  footer.credits{
+    max-width:640px;
+    padding-top:40px;
+    color:var(--muted);
+    font-size:0.85rem;
+  }
+
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr;}
+    .sidebar{position:relative;height:auto;}
+    main{padding:40px 24px 100px;}
+    .style-section{grid-template-columns:1fr;}
+  }
+
+  /* ================================================================
+     1. MINIMALISMO
+  ================================================================ */
+  .stage-minimal{background:#fbfbfa;border:1px solid #eceae4;}
+  .card-minimal{width:280px;}
+  .card-minimal h4{font-family:var(--sans);font-weight:600;font-size:1rem;margin:0 0 6px;}
+  .card-minimal p{font-size:0.85rem;color:#6b6f76;margin:0 0 18px;}
+  .btn-minimal{
+    background:#111214;color:#fff;border:none;
+    padding:10px 18px;font-size:0.85rem;border-radius:6px;
+    font-family:var(--sans);cursor:pointer;
+  }
+  .btn-minimal.ghost{background:none;color:#111214;border:1px solid #d8d6cf;margin-left:8px;}
+
+  /* ================================================================
+     2. FLAT DESIGN
+  ================================================================ */
+  .stage-flat{background:#eef1f6;}
+  .card-flat{
+    width:280px;background:#fff;border-radius:4px;padding:20px;
+  }
+  .card-flat h4{margin:0 0 6px;font-size:1rem;}
+  .card-flat p{font-size:0.85rem;color:#5b6472;margin:0 0 16px;}
+  .btn-flat{
+    background:#2f80ed;color:#fff;border:none;padding:10px 18px;
+    border-radius:4px;font-size:0.85rem;font-weight:600;cursor:pointer;
+  }
+  .tag-flat{
+    display:inline-block;background:#ffb020;color:#3a2a00;
+    font-size:0.72rem;font-weight:700;padding:3px 8px;border-radius:3px;margin-bottom:10px;
+  }
+
+  /* ================================================================
+     3. MATERIAL
+  ================================================================ */
+  .stage-material{background:#f3f2fb;}
+  .card-material{
+    width:280px;background:#fff;border-radius:8px;padding:20px;
+    box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 12px rgba(60,64,120,.12);
+  }
+  .card-material h4{margin:0 0 6px;font-size:1rem;}
+  .card-material p{font-size:0.85rem;color:#5a5d68;margin:0 0 18px;}
+  .btn-material{
+    background:#5b5fef;color:#fff;border:none;padding:10px 20px;
+    border-radius:20px;font-size:0.85rem;font-weight:600;cursor:pointer;
+    box-shadow:0 3px 8px rgba(91,95,239,.4);
+    text-transform:uppercase;letter-spacing:.02em;
+  }
+
+  /* ================================================================
+     4. SKEUOMORPHISM
+  ================================================================ */
+  .stage-skeu{background:linear-gradient(180deg,#d9dde2,#b9bfc7);}
+  .card-skeu{
+    width:280px;padding:20px;border-radius:14px;
+    background:linear-gradient(180deg,#fffefb,#efece2);
+    box-shadow:0 1px 0 #fff inset,0 10px 22px rgba(0,0,0,.28),0 1px 3px rgba(0,0,0,.2);
+    border:1px solid #d8d2c0;
+  }
+  .card-skeu h4{margin:0 0 6px;font-size:1rem;color:#3a3222;}
+  .card-skeu p{font-size:0.85rem;color:#7a7361;margin:0 0 18px;}
+  .btn-skeu{
+    background:linear-gradient(180deg,#8b5a2b,#5e3b19);
+    color:#f6ead2;border:1px solid #422a10;
+    padding:10px 20px;border-radius:8px;font-weight:700;font-size:0.85rem;
+    box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 4px 8px rgba(0,0,0,.35);
+    cursor:pointer;
+  }
+
+  /* ================================================================
+     5. NEUMORPHISM
+  ================================================================ */
+  .stage-neumo{background:#e6ebf0;}
+  .card-neumo{
+    width:280px;padding:22px;border-radius:20px;background:#e6ebf0;
+    box-shadow:9px 9px 18px #c3cad3,-9px -9px 18px #ffffff;
+  }
+  .card-neumo h4{margin:0 0 6px;font-size:1rem;color:#404652;}
+  .card-neumo p{font-size:0.85rem;color:#767e8c;margin:0 0 18px;}
+  .btn-neumo{
+    background:#e6ebf0;border:none;color:#4a5160;font-weight:600;
+    padding:10px 20px;border-radius:12px;font-size:0.85rem;cursor:pointer;
+    box-shadow:5px 5px 10px #c3cad3,-5px -5px 10px #ffffff;
+  }
+  .btn-neumo:active{box-shadow:inset 4px 4px 8px #c3cad3,inset -4px -4px 8px #ffffff;}
+
+  /* ================================================================
+     6. GLASSMORPHISM
+  ================================================================ */
+  .stage-glass{
+    background:linear-gradient(135deg,#6a5cff 0%,#ff5c8a 50%,#ffb347 100%);
+  }
+  .card-glass{
+    width:280px;padding:22px;border-radius:16px;
+    background:rgba(255,255,255,0.16);
+    border:1px solid rgba(255,255,255,0.35);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    color:#fff;
+  }
+  .card-glass h4{margin:0 0 6px;font-size:1rem;}
+  .card-glass p{font-size:0.85rem;color:rgba(255,255,255,.85);margin:0 0 18px;}
+  .btn-glass{
+    background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.5);
+    color:#fff;padding:9px 18px;border-radius:9px;font-size:0.85rem;
+    backdrop-filter:blur(6px);cursor:pointer;font-weight:600;
+  }
+
+  /* ================================================================
+     7. NEOBRUTALISM
+  ================================================================ */
+  .stage-neo{background:#fff2c2;}
+  .card-neo{
+    width:280px;padding:20px;background:#fff;
+    border:3px solid #111;border-radius:0;
+    box-shadow:8px 8px 0 #111;
+  }
+  .card-neo h4{margin:0 0 6px;font-size:1.05rem;font-family:var(--display);}
+  .card-neo p{font-size:0.85rem;color:#33342f;margin:0 0 18px;}
+  .btn-neo{
+    background:#ff5b5b;border:3px solid #111;color:#111;font-weight:700;
+    padding:9px 18px;font-size:0.85rem;box-shadow:4px 4px 0 #111;cursor:pointer;
+  }
+  .btn-neo:active{box-shadow:1px 1px 0 #111;transform:translate(3px,3px);}
+
+  /* ================================================================
+     8. CLAYMORPHISM
+  ================================================================ */
+  .stage-clay{background:linear-gradient(180deg,#fdeef7,#eef2ff);}
+  .card-clay{
+    width:280px;padding:22px;border-radius:28px;
+    background:linear-gradient(160deg,#ffffff,#eef1fb);
+    box-shadow:0 18px 30px -12px rgba(120,110,220,.35),inset 0 2px 0 rgba(255,255,255,.9);
+  }
+  .card-clay h4{margin:0 0 6px;font-size:1rem;color:#4b3f7a;}
+  .card-clay p{font-size:0.85rem;color:#8078a3;margin:0 0 18px;}
+  .btn-clay{
+    background:linear-gradient(160deg,#9b8cff,#6f5cf0);
+    color:#fff;border:none;padding:11px 22px;border-radius:999px;
+    font-size:0.85rem;font-weight:700;cursor:pointer;
+    box-shadow:0 10px 18px -6px rgba(111,92,240,.6),inset 0 2px 0 rgba(255,255,255,.35);
+  }
+
+  /* ================================================================
+     9. CYBERPUNK
+  ================================================================ */
+  .stage-cyber{background:#07060d;}
+  .card-cyber{
+    width:280px;padding:20px;border-radius:6px;
+    background:linear-gradient(160deg,#0e0b1c,#160a24);
+    border:1px solid #ff2ec7;
+    box-shadow:0 0 0 1px rgba(255,46,199,.15),0 0 24px rgba(255,46,199,.25);
+  }
+  .card-cyber h4{margin:0 0 6px;font-size:1rem;color:#4bf7ff;font-family:var(--mono);text-shadow:0 0 10px rgba(75,247,255,.6);}
+  .card-cyber p{font-size:0.83rem;color:#a99fd0;margin:0 0 18px;font-family:var(--mono);}
+  .btn-cyber{
+    background:transparent;color:#ff2ec7;border:1px solid #ff2ec7;
+    padding:9px 18px;font-size:0.8rem;font-family:var(--mono);cursor:pointer;
+    box-shadow:0 0 14px rgba(255,46,199,.55);text-transform:uppercase;letter-spacing:.05em;
+  }
+
+  /* ================================================================
+     10. BENTO GRID
+  ================================================================ */
+  .stage-bento{background:#f2f0ea;padding:24px !important;}
+  .bento-grid{
+    display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;
+    gap:12px;width:100%;max-width:420px;
+  }
+  .bento-item{
+    background:#fff;border-radius:14px;padding:16px;
+    border:1px solid #e6e2d6;
+  }
+  .bento-item.accent{background:#111214;color:#fff;}
+  .bento-item h5{margin:0 0 4px;font-size:0.85rem;font-family:var(--display);}
+  .bento-item p{margin:0;font-size:0.72rem;color:#84887f;}
+  .bento-item.accent p{color:#b7b8b6;}
+  .bento-item.span2{grid-column:span 2;}
+
+  /* ================================================================
+     11. RETRO / Y2K
+  ================================================================ */
+  .stage-retro{background:linear-gradient(135deg,#ffd6ec,#c9f0ff);}
+  .card-retro{
+    width:280px;padding:20px;border-radius:18px;
+    background:linear-gradient(160deg,#ffffff,#ffe3f5);
+    border:2px solid #fff;
+    box-shadow:0 6px 0 #ff9ad5,0 10px 20px rgba(255,120,190,.35);
+  }
+  .card-retro h4{
+    margin:0 0 6px;font-size:1.1rem;color:#c026a3;
+    font-family:var(--display);text-shadow:1px 1px 0 #fff;
+  }
+  .card-retro p{font-size:0.85rem;color:#8a4a78;margin:0 0 18px;}
+  .btn-retro{
+    background:linear-gradient(160deg,#8fe3ff,#54c2ff);
+    border:2px solid #fff;color:#023a52;font-weight:700;
+    padding:9px 20px;border-radius:999px;font-size:0.85rem;cursor:pointer;
+    box-shadow:0 4px 0 #1a8bc9;
+  }
+
+  /* ================================================================
+     12. DARK MODE SAAS
+  ================================================================ */
+  .stage-dark{background:#0a0a0f;}
+  .card-dark{
+    width:280px;padding:20px;border-radius:10px;
+    background:#111117;border:1px solid #24242e;
+  }
+  .card-dark h4{margin:0 0 6px;font-size:0.95rem;color:#f2f2f5;}
+  .card-dark p{font-size:0.83rem;color:#8b8b98;margin:0 0 18px;}
+  .btn-dark{
+    background:#5b6bff;color:#fff;border:none;padding:9px 18px;
+    border-radius:6px;font-size:0.83rem;font-weight:600;cursor:pointer;
+  }
+  .btn-dark.ghost{background:none;border:1px solid #2a2a35;color:#c7c7d0;margin-left:8px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <nav class="sidebar">
+    <h1>Guía de estilos UI</h1>
+    <p class="sub">catálogo visual · 12 estilos</p>
+
+    <div class="nav-group">
+      <h2>clásicos</h2>
+      <ul>
+        <li><a href="#minimalismo">Minimalismo</a></li>
+        <li><a href="#flat">Flat Design</a></li>
+        <li><a href="#material">Material Design</a></li>
+        <li><a href="#skeuomorphism">Skeuomorphism</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-group">
+      <h2>2018–2022</h2>
+      <ul>
+        <li><a href="#neumorphism">Neumorphism</a></li>
+        <li><a href="#glassmorphism">Glassmorphism</a></li>
+        <li><a href="#neobrutalism">Neobrutalism</a></li>
+        <li><a href="#claymorphism">Claymorphism</a></li>
+      </ul>
+    </div>
+
+    <div class="nav-group">
+      <h2>actuales / expresivos</h2>
+      <ul>
+        <li><a href="#cyberpunk">Cyberpunk</a></li>
+        <li><a href="#bento">Bento Grid</a></li>
+        <li><a href="#retro">Retro / Y2K</a></li>
+        <li><a href="#darkmode">Dark Mode SaaS</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <header class="intro">
+      <p class="kicker">Referencia visual</p>
+      <h2>Doce estilos de interfaz, uno al lado del otro</h2>
+      <p>Cada bloque muestra el mismo tipo de componente (tarjeta + botón) resuelto con las reglas visuales de ese estilo, para poder comparar de un vistazo. El detalle de cada uno —cuándo usarlo, cuándo evitarlo— está en el <code>README.md</code>.</p>
+    </header>
+
+    <!-- 1 MINIMALISMO -->
+    <section class="style-section" id="minimalismo">
+      <div class="info">
+        <p class="index">01</p>
+        <h3>Minimalismo / Clean UI</h3>
+        <p class="desc">Reducir la interfaz a lo esencial: la jerarquía la da la tipografía y el espacio, no la decoración.</p>
+        <ul class="traits">
+          <li>Espacio en blanco generoso</li>
+          <li>Paleta de 2-3 colores</li>
+          <li>Sin sombras ni relieve</li>
+        </ul>
+        <p class="meta"><b>Úsalo en:</b> productividad, buscadores, fintech serio.</p>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-stage stage-minimal">
+          <div class="card-minimal">
+            <h4>Plan Pro</h4>
+            <p>Todo lo que necesitas para trabajar sin distracciones.</p>
+            <button class="btn-minimal">Continuar</button>
+            <button class="btn-minimal ghost">Cancelar</button>
+          </div>
+        </div>
+        <code class="snip">background:#fff; border:none;
+box-shadow:none; font-weight:600;</code>
+      </div>
+    </section>
+
+    <!-- 2 FLAT -->
+    <section class="style-section" id="flat">
+      <div class="info">
+        <p class="index">02</p>
+        <h3>Flat Design</h3>
+        <p class="desc">Formas planas y colores sólidos: la reacción directa al exceso de textura del skeuomorphism.</p>
+        <ul class="traits">
+          <li>Sin gradientes ni sombras complejas</li>
+          <li>Colores saturados y sólidos</li>
+          <li>Iconografía simplificada</li>
+        </ul>
+        <p class="meta"><b>Úsalo en:</b> apps ligeras, contenido, interfaces móviles simples.</p>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-stage stage-flat">
+          <div class="card-flat">
+            <span class="tag-flat">Nuevo</span>
+            <h4>Notificaciones</h4>
+            <p>Tienes 3 mensajes sin leer en tu bandeja.</p>
+            <button class="btn-flat">Ver todo</button>
+          </div>
+        </div>
+        <code class="snip">background:#2f80ed; border-radius:4px;
+box-shadow:none;</code>
+      </div>
+    </section>
+
+    <!-- 3 MATERIAL -->
+    <section class="style-section" id="material">
+      <div class="info">
+        <p class="index">03</p>
+        <h3>Material Design</h3>
+        <p class="desc">Sistema de Google que simula "papel digital": capas con elevación real y movimiento con propósito.</p>
+        <ul class="traits">
+          <li>Elevación mediante sombra por capas</li>
+          <li>Grid y tipografía normados</li>
+          <li>Ripple effect en interacciones</li>
+        </ul>
+        <p class="meta"><b>Úsalo en:</b> apps Android, productos multiplataforma con sistema propio.</p>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-stage stage-material">
+          <div class="card-material">
+            <h4>Sincronizado</h4>
+            <p>Tus archivos se guardaron en la nube hace 2 min.</p>
+            <button class="btn-material">Entendido</button>
+          </div>
+        </div>
+        <code class="snip">box-shadow:0 4px 12px rgba(60,64,120,.12);
+border-radius:8px;</code>
+      </div>
+    </section>
+
+    <!-- 4 SKEUOMORPHISM -->
+    <section class="style-section" id="skeuomorphism">
+      <div class="info">
+        <p class="index">04</p>
+        <h3>Skeuomorphism</h3>
+        <p class="desc">Los elementos digitales imitan objetos reales —texturas, relieve, sombra— para resultar intuitivos por analogía física.</p>
+        <ul class="traits">
+          <li>Texturas y materiales realistas</li>
+          <li>Gradientes y sombras marcadas</li>
+          <li>Detalles decorativos con función</li>
+        </ul>
+        <p class="meta"><b>Úsalo en:</b> apps de notas manuscritas, instrumentos virtuales, contextos que piden calidez.</p>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-stage stage-skeu">
+          <div class="card-skeu">
+            <h4>Cuaderno</h4>
+            <p>3 notas guardadas esta semana.</p>
+            <button class="btn-skeu">Abrir</button>
+          </div>
+        </div>
+        <code class="snip">background:linear-gradient(180deg,#fff,#eee);
+box-shadow:0 10px 22px rgba(0,0,0,.28);</code>
+      </div>
+    </section>
+
+    <!-- 5 NEUMORPHISM -->
+    <section class="style-section" id="neumorphism">
+      <div class="info">
+        <p class="index">05</p>
+        <h3>Neumorphism</h3>
+        <p class="desc">Elementos que parecen esculpidos en el mismo material que el fondo, mediante una doble sombra.</p>
+        <ul class="traits">
+          <li>Fondo y elemento del mismo color</li>
+          <li>Sombra clara + sombra oscura</li>
+          <li>Bordes muy redondeados</li>
+        </ul>
+        <p class="meta"><b>Úsalo en:</b> piezas puntuales (dashboards, reproductores). ⚠ Cuidado con el contraste — falla accesibilidad AA a menudo.</p>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-stage stage-neumo">
+          <div class="card-neumo">
+            <h4>Temporizador</h4>
+            <p>25:00 restantes en tu sesión de enfoque.</p>
+            <button class="btn-neumo">Pausar</button>
+          </div>
+        </div>
+        <code class="snip">box-shadow:9px 9px 18px #c3cad3,
+  -9px -9px 18px #ffffff;</code>
+      </div>
+    </section>
+
+    <!-- 6 GLASSMORPHISM -->
+    <section class="style-section" id="glassmorphism">
+      <div class="info">
+        <p class="index">06</p>
+        <h3>Glassmorphism</h3>
+        <p class="desc">Efecto de cristal esmerilado: transparencia y desenfoque sobre un fondo con color o imagen detrás.</p>
+        <ul class="traits">
+          <li>Fondos translúcidos con blur</li>
+          <li>Bordes finos semitransparentes</li>
+          <li>Capas superpuestas con profundidad</li>
+        </ul>
+        <p class="meta"><b>Úsalo en:</b> UI sobre fondos ricos (foto, video, gradiente). Costoso en listas largas.</p>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-stage stage-glass">
+          <div class="card-glass">
+            <h4>Reproduciendo</h4>
+            <p>Ambient Vol. 2 — 03:14 / 05:40</p>
+            <button class="btn-glass">Pausa</button>
+          </div>
+        </div>
+        <code class="snip">background:rgba(255,255,255,.16);
+backdrop-filter:blur(14px);</code>
+      </div>
+    </section>
+
+    <!-- 7 NEOBRUTALISM -->
+    <section class="style-section" id="neobrutalism">
+      <div class="info">
+        <p class="index">07</p>
+        <h3>Neobrutalism</h3>
+        <p class="desc">Vuelta consciente a lo crudo: bordes gruesos, sombra dura sin difuminar, casi anti-diseño a propósito.</p>
+        <ul class="traits">
+          <li>Bordes negros gruesos</li>
+          <li>Sombra sólida desplazada, sin blur</li>
+          <li>Colores planos muy vivos</li>
+        </ul>
+        <p class="meta"><b>Úsalo en:</b> marcas indie, productos para creadores. Evítalo en contextos formales.</p>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-stage stage-neo">
+          <div class="card-neo">
+            <h4>¡Oferta!</h4>
+            <p>50% de descuento solo hoy, sin letra pequeña.</p>
+            <button class="btn-neo">Quiero esto</button>
+          </div>
+        </div>
+        <code class="snip">border:3px solid #111;
+box-shadow:8px 8px 0 #111;</code>
+      </div>
+    </section>
+
+    <!-- 8 CLAYMORPHISM -->
+    <section class="style-section" id="claymorphism">
+      <div class="info">
+        <p class="index">08</p>
+        <h3>Claymorphism / Soft UI</h3>
+        <p class="desc">Como el neumorphism pero amigable: color vivo, esquinas muy redondeadas y volumen tipo plastilina.</p>
+        <ul class="traits">
+          <li>Gradientes suaves de color</li>
+          <li>Esquinas muy redondeadas (pill)</li>
+          <li>Sombra difusa hacia abajo</li>
+        </ul>
+        <p class="meta"><b>Úsalo en:</b> apps lúdicas, bienestar, onboarding. Puede leerse infantil en contextos serios.</p>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-stage stage-clay">
+          <div class="card-clay">
+            <h4>Racha de 7 días</h4>
+            <p>Sigue así, mañana desbloqueas una insignia nueva.</p>
+            <button class="btn-clay">Ver progreso</button>
+          </div>
+        </div>
+        <code class="snip">border-radius:28px;
+box-shadow:0 18px 30px -12px rgba(120,110,220,.35);</code>
+      </div>
+    </section>
+
+    <!-- 9 CYBERPUNK -->
+    <section class="style-section" id="cyberpunk">
+      <div class="info">
+        <p class="index">09</p>
+        <h3>Cyberpunk / Futurista</h3>
+        <p class="desc">Estética de ciencia ficción: neones sobre fondo casi negro y tipografía técnica.</p>
+        <ul class="traits">
+          <li>Fondo oscuro, acentos con glow</li>
+          <li>Magenta / cian / violeta saturados</li>
+          <li>Tipografía mono o condensada</li>
+        </ul>
+        <p class="meta"><b>Úsalo en:</b> gaming, música electrónica, crypto/web3. Cansa la vista en uso prolongado.</p>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-stage stage-cyber">
+          <div class="card-cyber">
+            <h4>&gt; SYSTEM_ONLINE</h4>
+            <p>conexión segura establecida // nodo 7</p>
+            <button class="btn-cyber">Acceder</button>
+          </div>
+        </div>
+        <code class="snip">border:1px solid #ff2ec7;
+box-shadow:0 0 24px rgba(255,46,199,.25);</code>
+      </div>
+    </section>
+
+    <!-- 10 BENTO -->
+    <section class="style-section" id="bento">
+      <div class="info">
+        <p class="index">10</p>
+        <h3>Bento Grid</h3>
+        <p class="desc">Cuadrícula de bloques de distinto tamaño, cada uno con una pieza de información autocontenida.</p>
+        <ul class="traits">
+          <li>Grid modular con celdas asimétricas</li>
+          <li>Cada celda con su propio contenido</li>
+          <li>Mucho aire entre bloques</li>
+        </ul>
+        <p class="meta"><b>Úsalo en:</b> landing pages de producto, resúmenes de features de un vistazo.</p>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-stage stage-bento">
+          <div class="bento-grid">
+            <div class="bento-item accent span2">
+              <h5>Rendimiento</h5>
+              <p>+42% más rápido que la versión anterior</p>
+            </div>
+            <div class="bento-item">
+              <h5>Seguridad</h5>
+              <p>Cifrado de extremo a extremo</p>
+            </div>
+            <div class="bento-item">
+              <h5>Equipos</h5>
+              <p>Hasta 50 usuarios</p>
+            </div>
+          </div>
+        </div>
+        <code class="snip">grid-template-columns:1.3fr 1fr;
+grid-column:span 2; /* bloque destacado */</code>
+      </div>
+    </section>
+
+    <!-- 11 RETRO / Y2K -->
+    <section class="style-section" id="retro">
+      <div class="info">
+        <p class="index">11</p>
+        <h3>Retro / Y2K</h3>
+        <p class="desc">Nostalgia de finales de los 90 y principios de los 2000: cromados, brillos y colores tipo caramelo.</p>
+        <ul class="traits">
+          <li>Gradientes tipo plástico/metal</li>
+          <li>Brillos y reflejos</li>
+          <li>Tipografía redondeada</li>
+        </ul>
+        <p class="meta"><b>Úsalo en:</b> moda, música, contenido con guiño nostálgico o gen Z.</p>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-stage stage-retro">
+          <div class="card-retro">
+            <h4>¡Buzz Zone!</h4>
+            <p>Tienes un mensaje nuevo en tu perfil ✨</p>
+            <button class="btn-retro">Abrir</button>
+          </div>
+        </div>
+        <code class="snip">box-shadow:0 6px 0 #ff9ad5; /* borde "3D" */
+border:2px solid #fff;</code>
+      </div>
+    </section>
+
+    <!-- 12 DARK MODE SAAS -->
+    <section class="style-section" id="darkmode">
+      <div class="info">
+        <p class="index">12</p>
+        <h3>Dark Mode moderno (SaaS)</h3>
+        <p class="desc">No es solo "invertir colores": fondo casi negro, un único acento y bordes finos en vez de sombra.</p>
+        <ul class="traits">
+          <li>Fondo casi negro (#0a0a0f)</li>
+          <li>Un solo color de acento</li>
+          <li>Bordes de 1px, iconografía lineal</li>
+        </ul>
+        <p class="meta"><b>Úsalo en:</b> developer tools, dashboards técnicos, uso prolongado en pantalla.</p>
+      </div>
+      <div class="demo-wrap">
+        <div class="demo-stage stage-dark">
+          <div class="card-dark">
+            <h4>Deploy completado</h4>
+            <p>main@a3f21c se publicó en producción.</p>
+            <button class="btn-dark">Ver logs</button>
+            <button class="btn-dark ghost">Cerrar</button>
+          </div>
+        </div>
+        <code class="snip">background:#111117; border:1px solid #24242e;
+box-shadow:none;</code>
+      </div>
+    </section>
+
+    <footer class="credits">
+      <p>El detalle de cuándo usar y cuándo evitar cada estilo, con ejemplos de producto real, está en <code>README.md</code>.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+  const links = document.querySelectorAll('.nav-group a');
+  const sections = document.querySelectorAll('.style-section');
+  const map = new Map();
+  links.forEach(l => map.set(l.getAttribute('href').slice(1), l));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = map.get(entry.target.id);
+      if (!link) return;
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
