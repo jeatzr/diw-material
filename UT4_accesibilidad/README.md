@@ -52,10 +52,10 @@ En Europa existe normativa que exige accesibilidad en determinados productos y s
 
 Algunas referencias importantes son:
 
-- Directiva (UE) 2019/882, conocida como European Accessibility Act.
-- Ley 11/2023, de 8 de mayo, que incorpora al ordenamiento español requisitos de accesibilidad para determinados productos y servicios.
-- Real Decreto 1112/2018, relativo a la accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público.
-- WCAG, pautas internacionales de accesibilidad del W3C.
+- [Directiva (UE) 2019/882](https://www.boe.es/buscar/doc.php?id=DOUE-L-2019-80999), conocida como European Accessibility Act.
+- [Ley 11/2023, de 8 de mayo](https://www.boe.es/buscar/act.php?id=BOE-A-2023-11022), que incorpora al ordenamiento español requisitos de accesibilidad para determinados productos y servicios.
+- [Real Decreto 1112/2018](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2018-12699), relativo a la accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público.
+- [WCAG](https://www.wcag.com/resource/what-is-wcag/), pautas internacionales de accesibilidad del W3C.
 
 La European Accessibility Act comenzó a aplicarse el 28 de junio de 2025. No afecta de la misma manera a todas las webs: existen ámbitos de aplicación, excepciones y condiciones específicas.
 
@@ -64,6 +64,17 @@ La European Accessibility Act comenzó a aplicarse el 28 de junio de 2025. No af
 Las WCAG (_Web Content Accessibility Guidelines_) son las pautas internacionales que permiten evaluar la accesibilidad de una web.
 
 Están organizadas alrededor de cuatro principios fundamentales.
+
+- **Perceptible**: Todo el contenido de un sitio web debe poder ser percibido por todos los usuarios, independientemente de sus capacidades sensoriales.
+- **Operable**: Los usuarios deben navegar y utilizar un sitio web de forma fácil y eficiente, sin encontrarse con obstáculos.
+- **Comprensible**: La información presentada debe ser fácil de entender para todos los usuarios, independientemente de su nivel de conocimiento o de su idioma.
+- **Robusto**: Un sitio web accesible será duradero y capaz de adaptarse a los cambios tecnológicos, incluidas las tecnologías de asistencia.
+
+![principios WCAG](./img/principios-de-accesibilidad-WCAG.jpg)
+
+Si ampliamos la información y desgranamos las pautas de WCAG en el diseño web:
+
+![pautas WCAG](./img/auditoria-accesibilidad-web.jpg)
 
 ### 3.1. Perceptible
 
@@ -179,17 +190,38 @@ Ejemplo:
 
 ## 4. Niveles de conformidad WCAG
 
-Las WCAG establecen tres niveles:
+| Nivel   | Qué significa                                                                                      | N.º de criterios en WCAG 2.2 | Cuándo se aplica                                                                                                                                                     |
+| ------- | -------------------------------------------------------------------------------------------------- | ---------------------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A**   | Mínimo imprescindible. Si no se cumple, hay barreras que **bloquean** el acceso a muchas personas. |                           31 | Siempre. Es la base.                                                                                                                                                 |
+| **AA**  | Elimina las barreras más importantes y habituales.                                                 |                           24 | **Objetivo estándar** y nivel exigido por la normativa (EAA, Ley 11/2023 y RD 1112/2018, a través de la UNE-EN 301 549).                                             |
+| **AAA** | Máxima accesibilidad.                                                                              |                           31 | Opcional. No se recomienda exigirlo a un sitio completo, porque algunos criterios no se pueden cumplir para todo el contenido. Conviene aplicar los que sea posible. |
 
-| Nivel | Descripción                                                             |
-| ----- | ----------------------------------------------------------------------- |
-| A     | Requisitos básicos de accesibilidad.                                    |
-| AA    | Nivel intermedio, habitualmente utilizado como objetivo de conformidad. |
-| AAA   | Nivel más exigente.                                                     |
+Los niveles son **acumulativos**: para cumplir AA hay que cumplir A + AA, y para cumplir AAA hay que cumplir A + AA + AAA. En total, WCAG 2.2 tiene 86 criterios de conformidad (se eliminó el 4.1.1 Procesamiento).
 
-En muchos proyectos se toma WCAG 2.2 AA como referencia de calidad.
+#### Ejemplos de criterios por principio y nivel
 
-Es importante recordar que cumplir algunos criterios no significa que toda la web sea accesible. Hay que evaluar todas las páginas y funcionalidades relevantes.
+| Nivel   | Perceptible                                                                                                                                                                | Operable                                                                                                                                              | Comprensible                                                                                                                | Robusto                           |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| **A**   | 1.1.1 Contenido no textual (`alt`)<br>1.3.1 Información y relaciones<br>1.4.1 Uso del color                                                                                | 2.1.1 Teclado<br>2.1.2 Sin trampas de teclado<br>2.4.1 Saltar bloques<br>2.4.2 Título de página<br>2.4.3 Orden del foco<br>2.4.4 Propósito del enlace | 3.1.1 Idioma de la página<br>3.3.1 Identificación de errores<br>3.3.2 Etiquetas o instrucciones<br>3.3.7 Entrada redundante | 4.1.2 Nombre, función, valor      |
+| **AA**  | 1.2.5 Audiodescripción<br>1.4.3 Contraste (mínimo) 4,5:1<br>1.4.4 Cambio de tamaño del texto<br>1.4.10 Reflow<br>1.4.11 Contraste no textual<br>1.4.12 Espaciado del texto | 2.4.6 Encabezados y etiquetas<br>2.4.7 Foco visible<br>2.4.11 Foco no oculto<br>2.5.7 Movimientos de arrastre<br>2.5.8 Tamaño del objetivo (24 px)    | 3.1.2 Idioma de las partes<br>3.3.3 Sugerencias ante errores<br>3.3.8 Autenticación accesible                               | 4.1.3 Mensajes de estado          |
+| **AAA** | 1.2.6 Lengua de signos<br>1.4.6 Contraste mejorado 7:1<br>1.4.8 Presentación visual                                                                                        | 2.2.3 Sin límite de tiempo<br>2.4.9 Propósito del enlace (solo el enlace)<br>2.4.13 Apariencia del foco<br>2.5.5 Tamaño del objetivo (44 px)          | 3.1.5 Nivel de lectura<br>3.3.9 Autenticación accesible (mejorada)                                                          | (sin criterios nuevos relevantes) |
+
+Cumplir algunos criterios no significa que la web sea accesible. La conformidad se evalúa **página a página** y debe cubrir los **procesos completos** (por ejemplo, de la búsqueda al pago).
+
+### 4.1. Novedades de WCAG 2.2
+
+Criterios nuevos en niveles A y AA que conviene conocer:
+
+| Criterio                               | Nivel | Idea                                                                                                                                                         |
+| -------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2.4.11 Foco no oculto (mínimo)         | AA    | El elemento con foco no debe quedar totalmente tapado por otros elementos (por ejemplo, un banner fijo).                                                     |
+| 2.5.7 Movimientos de arrastre          | AA    | Toda acción de arrastrar debe tener una alternativa con un solo puntero (por ejemplo, botones).                                                              |
+| 2.5.8 Tamaño del objetivo (mínimo)     | AA    | Los objetivos táctiles o de puntero deben medir al menos 24 × 24 píxeles CSS, salvo excepciones.                                                             |
+| 3.2.6 Ayuda coherente                  | A     | Si hay ayuda (contacto, chat), debe aparecer en el mismo lugar relativo en cada página.                                                                      |
+| 3.3.7 Entrada redundante               | A     | No se debe pedir de nuevo información ya introducida en el mismo proceso.                                                                                    |
+| 3.3.8 Autenticación accesible (mínimo) | AA    | El inicio de sesión no debe exigir una prueba cognitiva (memorizar, transcribir, resolver puzles) sin alternativa. Permitir pegar y gestores de contraseñas. |
+
+---
 
 ## 5. Accesibilidad mediante teclado
 
